@@ -1,0 +1,20 @@
+name: Windows
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal
+      - run: rustup default stable-x86_64-pc-windows-msvc
+      - shell: pwsh
+        run: .\\release.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G29-Vice-windows-x64
+          path: dist/*

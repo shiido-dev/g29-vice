@@ -1,0 +1,15 @@
+/build/
+/dist/
+*.dll
+*.asi
+*.pdb
+*.lib
+*.exe
+*.log
+*.ini
+*.csv
+*.zip
+__pycache__/
+.env*
+.vscode/
+.idea/
